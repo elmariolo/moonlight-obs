@@ -1,0 +1,8 @@
+/build/
+/deps/
+/dist/
+/core/target/
+/moonlight-web-stream/
+/test/*
+!/test/*.cpp
+!/test/*.sh

@@ -1,0 +1,25 @@
+[package]
+name = "moonlight-obs-core"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[lib]
+name = "moonlight_obs_core"
+crate-type = ["staticlib"]
+
+[dependencies]
+# La misma revisión que usa moonlight-web-stream (ver su Cargo.toml).
+moonlight-common = { git = "https://github.com/MrCreativ3001/moonlight-common-rust.git", rev = "a61d76c01a406cfc68dfa88cdeb2e653600089cd", default-features = false, features = [
+    "tokio",
+    "crypto-rustcrypto",
+    "crypto-rustcrypto-ring",
+] }
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "sync", "time", "macros"] }
+pem = "4.0.0"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.22", default-features = false, features = ["registry", "std"] }
+
+[profile.release]
+lto = "thin"
+strip = "debuginfo"
