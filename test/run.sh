@@ -7,6 +7,6 @@ mkdir -p out config
 export WINEPATH=$(w "$R/deps/obs-win/bin/64bit")
 cd "$R/deps/obs-win/bin/64bit"
 cp "$R/build/harness.exe" .
-timeout $((secs + 40)) wine ./harness.exe "Z:$R/build/moonlight-obs.dll" "Z:$R/data" "Z:$T/config" "$secs" \
+timeout $((secs + 40)) wine ./harness.exe "Z:$R/build/moonlight-source.dll" "Z:$R/data" "Z:$T/config" "$secs" \
   "Z:$T/out/$name.ppm" "$@" >"$T/out/$name.log" 2>&1
 echo "salida $?" >>"$T/out/$name.log"

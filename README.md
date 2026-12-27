@@ -1,53 +1,76 @@
-# Moonlight OBS
+# Moonlight Source
 
-Plugin para **OBS 33.x (Windows x64)** que añade la fuente **Sunshine**: se conecta directamente a un
-equipo con [Sunshine](https://github.com/LizardByte/Sunshine) y lleva su vídeo y audio a la escena.
+A third-party plugin for OBS Studio 33.x (Windows x64) that adds a **Sunshine** source: it connects
+directly to a computer running [Sunshine](https://github.com/LizardByte/Sunshine) and brings its video
+and audio into your scene. No web server, browser or window capture in between.
 
-Usa el mismo cliente que [moonlight-web-stream](https://github.com/MrCreativ3001/moonlight-web-stream)
-(la biblioteca `moonlight-common-rust`), sin servidor web ni navegador de por medio.
+[Español](README.es.md)
 
-## Instalar
+> **Unofficial.** This plugin is not part of OBS Studio and is not affiliated with, endorsed by or
+> supported by the OBS Project, Moonlight or Sunshine. Please don't ask those projects for support.
 
-1. Cierra OBS.
-2. Descarga `moonlight-obs-windows-x64.zip` de la sección Releases y descomprímelo en `C:\ProgramData\obs-studio\plugins\`.
-   Debe quedar `C:\ProgramData\obs-studio\plugins\moonlight-obs\moonlight-obs.dll`.
-   (En OBS portátil: la carpeta `plugins` junto a `bin`.)
-3. Abre OBS y añade una fuente **Sunshine**.
+> **AI disclosure.** This plugin was written almost entirely with an AI coding tool, Claude Code
+> (Anthropic): the code, the automated tests, the documentation and the translations. The author defined
+> what it should do, reported problems and tested version 0.1.1 on a real Windows PC.
 
-## Usar
+![Source properties: resolution, FPS, bitrate, codec, HDR and connection options](docs/properties.png)
 
-1. Escribe la dirección del equipo y pulsa **Vincular con Sunshine**.
-2. Introduce el PIN en la página de Sunshine que se indica (`https://equipo:47990/pin`).
-3. Elige aplicación, resolución, FPS, bitrate y códec. Los cambios se aplican solos, reconectando.
+## Install
 
-La primera línea de las propiedades muestra el estado y el códec y decodificador reales.
+1. Close OBS Studio.
+2. Download `moonlight-source-windows-x64.zip` from
+   [Releases](https://github.com/elmariolo/moonlight-source/releases) and extract it into
+   `C:\ProgramData\obs-studio\plugins\`. You should end up with
+   `C:\ProgramData\obs-studio\plugins\moonlight-source\moonlight-source.dll`.
+   (Portable mode: the `plugins` folder next to `bin`.)
+3. Open OBS Studio and add a **Sunshine** source.
 
-## Si no va fluido
+**Updating from 0.1.x:** the plugin was renamed. Delete the old
+`C:\ProgramData\obs-studio\plugins\moonlight-obs` folder; don't keep both. Your scenes and pairing are kept.
 
-Cada 10 s el registro de OBS muestra los FPS en cada etapa: enviados por el host, recibidos,
-decodificados y mostrados en OBS. La primera cifra que baja señala dónde está el problema.
+## Use
 
-- **Enviados** por debajo de lo pedido: el equipo de origen. Sunshine envía menos si la imagen no
-  cambia, si el monitor tiene menos Hz o si la GPU está saturada (prueba a limitar los FPS del juego).
-- **Recibidos** por debajo de enviados: la red.
-- **Mostrados** por debajo de recibidos: desactiva «Baja latencia» y revisa los FPS del lienzo de OBS.
+1. Enter the computer's address and press **Pair with Sunshine**.
+2. Enter the PIN on the Sunshine page (`https://computer:47990/pin`).
+3. Choose application, resolution, FPS, bitrate and codec. Changes apply by reconnecting automatically.
 
-## Limitaciones
+The top of the properties window shows the connection status, the codec in use and the measured FPS.
 
-- Solo vídeo y audio estéreo: no envía teclado, ratón, mandos ni micrófono.
-- Mínimo 20 FPS: la biblioteca da por perdido un fotograma que tarda más de 100 ms.
-- «Automático» usa H.265 o H.264. AV1 hay que elegirlo a mano, porque no todas las GPU lo decodifican.
-- Dos fuentes hacia el mismo equipo comparten la aplicación que esté abierta en él.
-- La vinculación (certificado y clave privada) se guarda sin cifrar en la configuración del plugin,
-  `%APPDATA%\obs-studio\plugin_config\moonlight-obs`.
+## If it isn't smooth
 
-## Compilar (Linux)
+Every 10 s the OBS Studio log shows the FPS at each stage. The first number that drops tells you where to look:
 
-Requisitos: Rust (rustup), MinGW-w64, CMake, Ninja, 7z, zip, git y curl. Después: `./build.sh`.
+- **Sent** (`enviados`): the source computer. Sunshine sends fewer frames if the image doesn't change, the
+  monitor has a lower refresh rate or the GPU is saturated (try limiting the game's FPS).
+- **Received** (`recibidos`): the network.
+- **Shown** (`mostrados`): turn off "Low latency" and check the canvas FPS in OBS Studio.
 
-- `core/`: Rust. Vinculación, conexión, reconexión. API C en `src/moonlight_core.h`.
-- `src/`: C++. Fuente de OBS y decodificación con el FFmpeg que trae OBS.
-- `test/`: pruebas con un Sunshine real en un escritorio virtual (`start-host.sh`, `pair.sh`, `run.sh`)
-  y con el OBS completo en Wine (`start-obs.sh`). `run.sh` necesita `cmake -DBUILD_HARNESS=ON`.
+## Limitations
 
-Licencia: GPL-3.0-or-later, como los proyectos en los que se basa.
+- Video and stereo audio only: no keyboard, mouse, gamepad or microphone.
+- 20 FPS minimum.
+- "Automatic" uses H.265 or H.264. AV1 must be chosen by hand and hasn't been tested end to end.
+- Two sources pointing to the same computer share the application running on it.
+- The pairing certificate and private key are stored unencrypted in
+  `%APPDATA%\obs-studio\plugin_config\moonlight-source`.
+
+## Report a problem
+
+Open an [issue](https://github.com/elmariolo/moonlight-source/issues) with your OBS Studio and Sunshine
+versions, what you expected, what happened, and the log (**Help → Log Files**). Check the log first: it
+can contain local addresses and names. English and Spanish are both fine.
+
+## Build (Linux)
+
+Requires Rust (rustup), MinGW-w64, CMake, Ninja, 7z, zip, git and curl. Then run `./build.sh`.
+
+- `core/`: Rust. Pairing, connection and reconnection. C API in `src/moonlight_core.h`.
+- `src/`: C++. The source itself, and decoding with the FFmpeg that ships with OBS Studio.
+- `test/`: tests against a real Sunshine on a virtual desktop (`start-host.sh`, `pair.sh`, `run.sh`) and
+  with the full application under Wine (`start-obs.sh`). `run.sh` needs `cmake -DBUILD_HARNESS=ON`.
+
+## License and credits
+
+[GPL-3.0-or-later](LICENSE). Based on the client library used by
+[moonlight-web-stream](https://github.com/MrCreativ3001/moonlight-web-stream), `moonlight-common-rust`.
+OBS, Moonlight and Sunshine are names of their respective projects, used here only to describe compatibility.

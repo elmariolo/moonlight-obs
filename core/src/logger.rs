@@ -31,7 +31,7 @@ impl Visit for Text {
 struct ObsLayer;
 
 fn wanted(meta: &Metadata<'_>) -> bool {
-    if meta.target().starts_with("moonlight_obs_core") {
+    if meta.target().starts_with("moonlight_source_core") {
         *meta.level() <= Level::INFO
     } else {
         *meta.level() <= Level::WARN

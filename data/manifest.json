@@ -1,9 +1,9 @@
 {
-	"display_name": "Moonlight OBS",
-	"id": "moonlight-obs",
-	"name": "moonlight-obs",
-	"version": "0.1.1",
+	"display_name": "Moonlight Source",
+	"id": "moonlight-source",
+	"name": "moonlight-source",
+	"version": "0.2.0",
 	"os_arch": "windows-x64",
-	"description": "Fuente Sunshine para OBS",
-	"long_description": "Muestra en OBS el vídeo y el audio de un equipo con Sunshine."
+	"description": "Unofficial third-party plugin: Sunshine stream source",
+	"long_description": "Shows the video and audio of a computer running Sunshine. Not affiliated with the OBS Project, Moonlight or Sunshine."
 }

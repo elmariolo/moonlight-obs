@@ -8,9 +8,9 @@ cd "$(dirname "$0")"
 cmake -S . -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/mingw.cmake -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 rm -rf dist
-out=dist/moonlight-obs
+out=dist/moonlight-source
 mkdir -p "$out"
-cp build/moonlight-obs.dll "$out/"
+cp build/moonlight-source.dll "$out/"
 cp -r data LICENSE "$out/"
-(cd dist && zip -qr moonlight-obs-windows-x64.zip moonlight-obs)
-echo "Listo: $PWD/$out y dist/moonlight-obs-windows-x64.zip"
+(cd dist && zip -qr moonlight-source-windows-x64.zip moonlight-source)
+echo "Listo: $PWD/$out y dist/moonlight-source-windows-x64.zip"

@@ -335,7 +335,7 @@ private:
 			receivedFps = (float)((stats.received - 1) / seconds);
 			shownFps = (float)(shown / seconds);
 			blog(LOG_INFO,
-			     "[moonlight-obs] %.0f s, fps: enviados por el host %.1f, recibidos %.1f, decodificados %.1f, "
+			     "[moonlight-source] %.0f s, fps: enviados por el host %.1f, recibidos %.1f, decodificados %.1f, "
 			     "mostrados en OBS %.1f | mayor pausa %.0f ms | captura y codificación del host %.1f ms "
 			     "(máx %.1f) | decodificación %.1f ms%s",
 			     seconds, (stats.lastIndex - stats.firstIndex) / seconds, receivedFps.load(), out / seconds,
@@ -354,7 +354,7 @@ private:
 		videoClock.reset();
 		audioClock.reset();
 		if (!audioDecoder.open(audio))
-			blog(LOG_ERROR, "[moonlight-obs] no se pudo abrir el decodificador de audio");
+			blog(LOG_ERROR, "[moonlight-source] no se pudo abrir el decodificador de audio");
 
 		VideoItem item;
 		item.isSetup = true;
@@ -388,7 +388,7 @@ private:
 			const size_t limit = 30;
 			if (queue.size() >= limit) {
 				// El decodificador no da abasto: descartar y seguir desde un fotograma clave.
-				blog(LOG_WARNING, "[moonlight-obs] decodificación lenta, se descartan %u fotogramas",
+				blog(LOG_WARNING, "[moonlight-source] decodificación lenta, se descartan %u fotogramas",
 				     (unsigned)queue.size());
 				queue.clear();
 				waitingForKey = true;
@@ -445,7 +445,7 @@ private:
 
 	void videoLoop()
 	{
-		os_set_thread_name("moonlight-obs: video");
+		os_set_thread_name("moonlight-source: video");
 		ml_video_setup setup{};
 		bool needKey = false;
 
@@ -489,7 +489,7 @@ private:
 				continue;
 
 			if (videoDecoder.hardwareActive()) {
-				blog(LOG_WARNING, "[moonlight-obs] falló la decodificación por hardware, "
+				blog(LOG_WARNING, "[moonlight-source] falló la decodificación por hardware, "
 						  "se continúa por software");
 				openVideo(setup, false);
 			}
@@ -502,9 +502,9 @@ private:
 	{
 		const bool ok = videoDecoder.open(setup.codec, wantHardware);
 		if (!ok)
-			blog(LOG_ERROR, "[moonlight-obs] no hay decodificador para %s", codecName(setup.codec));
+			blog(LOG_ERROR, "[moonlight-source] no hay decodificador para %s", codecName(setup.codec));
 		else
-			blog(LOG_INFO, "[moonlight-obs] decodificador %s por %s", codecName(setup.codec),
+			blog(LOG_INFO, "[moonlight-source] decodificador %s por %s", codecName(setup.codec),
 			     videoDecoder.hardwareActive() ? "hardware" : "software");
 		std::lock_guard lock(statusMutex);
 		decoderFailed = !ok;
@@ -530,7 +530,7 @@ private:
 			break;
 		default:
 			if (lastBadFormat != frame.format)
-				blog(LOG_ERROR, "[moonlight-obs] formato de imagen no admitido: %d", frame.format);
+				blog(LOG_ERROR, "[moonlight-source] formato de imagen no admitido: %d", frame.format);
 			lastBadFormat = frame.format;
 			return;
 		}

@@ -1,11 +1,11 @@
 [package]
-name = "moonlight-obs-core"
+name = "moonlight-source-core"
 version = "0.1.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
 
 [lib]
-name = "moonlight_obs_core"
+name = "moonlight_source_core"
 crate-type = ["staticlib"]
 
 [dependencies]

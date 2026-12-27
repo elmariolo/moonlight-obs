@@ -540,7 +540,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "moonlight-obs-core"
+name = "moonlight-source-core"
 version = "0.1.0"
 dependencies = [
  "moonlight-common",

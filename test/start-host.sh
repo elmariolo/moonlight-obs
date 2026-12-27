@@ -10,10 +10,11 @@ run pulse.log pulseaudio -n --daemonize=no --exit-idle-time=-1 --use-pid-file=no
   -L "module-native-protocol-unix socket=$T/run/pulse.sock auth-anonymous=1" \
   -L "module-null-sink sink_name=salida rate=48000"
 sleep 2
-# FPS=120 cambia el ritmo de la imagen; FPS=0 la deja fija.
+# PORT cambia el puerto base de Sunshine. FPS=120 cambia el ritmo de la imagen; FPS=0 la deja fija.
 [ "${FPS:-60}" = 0 ] || run ffplay.log ffplay -nostats -loglevel error -noborder -left 0 -top 0 -f lavfi -i "testsrc2=size=${SIZE:-1280x720}:rate=${FPS:-60}"
 run tone.log ffmpeg -nostdin -loglevel error -re -f lavfi -i "sine=frequency=440:sample_rate=48000" -ac 2 -f pulse -device salida tono
 cat > "$HOME/.config/sunshine/sunshine.conf" <<C
+port = ${PORT:-47989}
 encoder = software
 capture = x11
 sw_preset = ultrafast

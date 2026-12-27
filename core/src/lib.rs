@@ -1,4 +1,4 @@
-//! Núcleo de Moonlight OBS: habla con Sunshine y entrega vídeo y audio codificados por una API C.
+//! Núcleo de Moonlight Source: habla con Sunshine y entrega vídeo y audio codificados por una API C.
 //! La interfaz está descrita en `src/moonlight_core.h`.
 
 mod identity;
@@ -216,7 +216,7 @@ pub unsafe extern "C" fn ml_session_create(
 ) -> *mut Session {
     let runtime = match Builder::new_multi_thread()
         .worker_threads(2)
-        .thread_name("moonlight-obs")
+        .thread_name("moonlight-source")
         .enable_all()
         .build()
     {
