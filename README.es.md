@@ -11,9 +11,9 @@ la escena, sin servidor web, navegador ni captura de ventana de por medio.
 
 > **Uso de IA.** Este plugin se ha escrito casi por completo con una herramienta de programación con IA,
 > Claude Code (Anthropic): el código, las pruebas automáticas, la documentación y las traducciones. El autor
-> definió lo que debía hacer, informó de los problemas y probó la versión 0.1.1 en un PC real con Windows.
+> definió lo que debía hacer, informó de los problemas y lo probó en un PC real con Windows.
 
-![Propiedades de la fuente: resolución, FPS, bitrate, códec, HDR y conexión](docs/properties.png)
+<img src="docs/properties.png" width="560" alt="Propiedades de la fuente: estado, dirección, puerto, vinculación, resolución, FPS, bitrate, códec y conexión">
 
 ## Instalar
 

@@ -11,9 +11,9 @@ and audio into your scene. No web server, browser or window capture in between.
 
 > **AI disclosure.** This plugin was written almost entirely with an AI coding tool, Claude Code
 > (Anthropic): the code, the automated tests, the documentation and the translations. The author defined
-> what it should do, reported problems and tested version 0.1.1 on a real Windows PC.
+> what it should do, reported problems and tested it on a real Windows PC.
 
-![Source properties: resolution, FPS, bitrate, codec, HDR and connection options](docs/properties.png)
+<img src="docs/properties.png" width="560" alt="Source properties: connection status, address, port, pairing, resolution, FPS, bitrate, codec and connection options">
 
 ## Install
 
